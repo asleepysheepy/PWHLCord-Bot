@@ -1,12 +1,12 @@
 import { REST, Routes, userMention } from 'discord.js'
 import { prisma } from '@/lib/db'
 import { env } from '@/lib/env'
-import type { Job } from '@/models/job'
 import { logger } from '@/lib/logger'
+import type { Job } from '@/models/job'
 
 export const SendBirthdayMessagesJob: Job = {
   name: 'sendBirthdayMessages',
-  schedule: '0 8 * * * ', // Every day at 0800
+  schedule: '0 10 * * * ', // Every day at 0800
   execute: async () => {
     logger.info('Starting birthday messages...')
 
