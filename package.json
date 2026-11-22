@@ -4,8 +4,12 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:prepare": "bun run db:migrate && bun run db:generate",
     "deployCommands": "bun ./src/deploy-commands.ts",
     "deployCommands:dev": "bun run deployCommands --dev",
+    "entrypoint": "bun run db:prepare && bun start",
     "fix": "biome check --fix .",
     "start": "bun ./src/index.ts"
   },

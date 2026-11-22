@@ -6,7 +6,7 @@ import type { Job } from '@/models/job'
 
 export const SendBirthdayMessagesJob: Job = {
   name: 'sendBirthdayMessages',
-  schedule: '0 10 * * * ', // Every day at 0800
+  schedule: '0 10 * * * ', // Every day at 1000
   execute: async () => {
     logger.info('Starting birthday messages...')
 
