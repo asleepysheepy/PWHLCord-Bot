@@ -16,8 +16,9 @@ model GuildConfig {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  birthdaysEnabled Boolean @default(false)
+  birthdaysEnabled Boolean        @default(false)
   birthdaysChannel String?
+  birthdayFeeds    BirthdayFeed[]
 }
 
 model Birthday {
@@ -31,4 +32,13 @@ model Birthday {
   birthDay   Int
 
   @@id(name: "birthdayId", [userId, guildId])
+}
+
+model BirthdayFeed {
+  id Int @id @default(autoincrement())
+
+  guildId     String
+  guildConfig GuildConfig @relation(fields: [guildId], references: [id])
+
+  feedId String
 }

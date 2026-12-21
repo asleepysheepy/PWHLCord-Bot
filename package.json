@@ -6,10 +6,11 @@
   "scripts": {
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "db:prepare": "bun run db:migrate && bun run db:generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:prepare": "bun run --bun db:migrate && bun run --bun db:generate",
     "deployCommands": "bun ./src/deploy-commands.ts",
-    "deployCommands:dev": "bun run deployCommands --dev",
-    "entrypoint": "bun run db:prepare && bun start",
+    "deployCommands:dev": "bun run --bun deployCommands --dev",
+    "entrypoint": "bun run --bun db:prepare && bun run --bun deployCommands && bun start",
     "fix": "biome check --fix .",
     "start": "bun ./src/index.ts"
   },

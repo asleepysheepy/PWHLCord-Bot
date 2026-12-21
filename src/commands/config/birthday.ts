@@ -1,57 +1,29 @@
-import {
-  type ChatInputCommandInteraction,
-  channelMention,
-  InteractionContextType,
-  PermissionFlagsBits,
-  SlashCommandBuilder,
-} from 'discord.js'
+import { type ChatInputCommandInteraction, channelMention } from 'discord.js'
 import { getGuildIdFromCommand, sendGenericErrorReply } from '@/lib/command-helpers'
 import { prisma } from '@/lib/db'
 import { logger } from '@/lib/logger'
-import type { Command } from '@/models/command'
 
-export const ConfigCommand = {
-  data: new SlashCommandBuilder()
-    .setName('config')
-    .setDescription('Configure how the bot behaves in your server')
-    .setContexts(InteractionContextType.Guild)
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
-    .addSubcommandGroup((group) =>
-      group
-        .setName('birthdays')
-        .setDescription('Configuration for the birthdays feature')
-        .addSubcommand((subcommand) =>
-          subcommand
-            .setName('channel')
-            .setDescription('Set which channel birthday messages are posted to')
-            .addChannelOption((option) =>
-              option
-                .setName('channel')
-                .setDescription('the channel to post messages in')
-                .setRequired(true),
-            ),
-        )
-        .addSubcommand((subcommand) =>
-          subcommand.setName('toggle').setDescription('Toggles birthday messages on/off'),
-        ),
-    )
-    .toJSON(),
+export async function birthdaysHandler(interaction: ChatInputCommandInteraction) {
+  const subcommand = interaction.options.getSubcommand(false)
 
-  execute: async (interaction: ChatInputCommandInteraction) => {
-    const subcommand = interaction.options.getSubcommand(false)
-    switch (subcommand) {
-      case 'channel':
-        await channel(interaction)
-        return
-      case 'toggle':
-        await toggle(interaction)
-        return
-      default:
-        await sendGenericErrorReply(interaction)
-        throw new Error('Unknown birthday command attempted')
-    }
-  },
-} satisfies Command
+  switch (subcommand) {
+    case 'channel':
+      await channel(interaction)
+      return
+    case 'toggle':
+      await toggle(interaction)
+      return
+    case 'add-feed':
+      await addFeed(interaction)
+      return
+    case 'remove-feed':
+      await removeFeed(interaction)
+      return
+    default:
+      await sendGenericErrorReply(interaction)
+      throw new Error('Unknown birthday command attempted')
+  }
+}
 
 async function channel(interaction: ChatInputCommandInteraction) {
   await interaction.deferReply()
@@ -125,4 +97,34 @@ async function toggle(interaction: ChatInputCommandInteraction) {
     logger.error(error)
     await sendGenericErrorReply(interaction)
   }
+}
+
+async function addFeed(interaction: ChatInputCommandInteraction) {
+  await interaction.deferReply()
+
+  const guildId = await getGuildIdFromCommand(interaction)
+  if (guildId == null) {
+    return
+  }
+
+  const guildConfig = await prisma.guildConfig.upsert({
+    where: { id: guildId },
+    create: { id: guildId },
+    update: {}, // Empty update object makes this behave like a findOrCreate
+  })
+}
+
+async function removeFeed(interaction: ChatInputCommandInteraction) {
+  await interaction.deferReply()
+
+  const guildId = await getGuildIdFromCommand(interaction)
+  if (guildId == null) {
+    return
+  }
+
+  const guildConfig = await prisma.guildConfig.upsert({
+    where: { id: guildId },
+    create: { id: guildId },
+    update: {}, // Empty update object makes this behave like a findOrCreate
+  })
 }

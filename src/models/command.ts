@@ -1,4 +1,5 @@
 import type {
+  AutocompleteInteraction,
   ChatInputCommandInteraction,
   RESTPostAPIApplicationCommandsJSONBody,
 } from 'discord.js'
@@ -25,4 +26,9 @@ export interface Command {
    * The function to run when the command is executed
    */
   execute: (interaction: ChatInputCommandInteraction) => Promise<void> | void
+
+  /**
+   * Optional function to process autocomplete for command argument choices
+   */
+  handleAutocomplete?: (interaction: AutocompleteInteraction) => Promise<void> | void
 }

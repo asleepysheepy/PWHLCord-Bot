@@ -1,24 +1,27 @@
-import { type ChatInputCommandInteraction, MessageFlags } from 'discord.js'
+import { type ChatInputCommandInteraction, MessageFlags } from "discord.js";
 
 export async function sendGenericErrorReply(
   interaction: ChatInputCommandInteraction,
   message?: string,
 ) {
-  const messageContent = message ?? 'Something went wrong. Please try again in a few minutes.'
+  const messageContent =
+    message ?? "Something went wrong. Please try again in a few minutes.";
 
-  return editOrReply(interaction, messageContent)
+  return editOrReply(interaction, messageContent);
 }
 
-export async function getGuildIdFromCommand(interaction: ChatInputCommandInteraction) {
-  const guildId = interaction.guildId
+export async function getGuildIdFromCommand(
+  interaction: ChatInputCommandInteraction,
+) {
+  const guildId = interaction.guildId;
 
   if (guildId == null) {
-    const message = 'Sorry, this command can only be used from servers.'
-    await editOrReply(interaction, message)
-    return
+    const message = "Sorry, this command can only be used from servers.";
+    await editOrReply(interaction, message);
+    return;
   }
 
-  return guildId
+  return guildId;
 }
 
 export async function editOrReply(
@@ -31,5 +34,5 @@ export async function editOrReply(
     : interaction.reply({
         content: message,
         flags: ephemeral ? MessageFlags.Ephemeral : undefined,
-      })
+      });
 }
