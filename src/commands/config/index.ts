@@ -7,6 +7,7 @@ import {
 import { sendGenericErrorReply } from '@/lib/command-helpers'
 import type { Command } from '@/models/command'
 import { birthdaysHandler } from './birthday'
+import { viewHandler } from './view'
 
 export const ConfigCommand = {
   data: new SlashCommandBuilder()
@@ -48,6 +49,9 @@ export const ConfigCommand = {
     }
 
     switch (subcommand) {
+      case 'view':
+        await viewHandler(interaction)
+        return
       default:
         await sendGenericErrorReply(interaction)
         throw new Error('Unknown config command attempted')
